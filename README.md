@@ -1,5 +1,7 @@
 # WinSnowRoll
 
+![Snow lying along the top edge of a window, two snowmen on the taskbar and flakes falling over the desktop](docs/screenshot.png)
+
 A desktop snow overlay for Windows 11. Snow falls from the top of the screen, settles along the
 top edges of the visible windows and the taskbar as one continuous, soft blanket, and never
 drifts down in front of a window. The settled snow can be gathered into snowballs, which can be
@@ -20,10 +22,17 @@ and needs no compiler beyond what Visual Studio ships.
 
 ## Native edition
 
+### Download
+
+The [releases page](https://github.com/dpagett-cloud/WinSnowRoll/releases/latest) has the native
+edition ready built: download `WinSnowRoll.exe` and run it. It is a single file with no installer
+and no dependencies, for 64-bit Windows 10 1703 or later. The executable is not code-signed, so
+SmartScreen asks you to confirm the first time you run it.
+
 ### Build and run
 
 ```powershell
-cd D:\Claude_Projects\WinSnowRoll\rust
+cd rust                           # from the repository root
 .\build.cmd                       # builds rust\bin\WinSnowRoll.exe
 cargo test                        # unit tests (engine, geometry, settings, surfaces)
 .\bin\WinSnowRoll.exe
@@ -84,8 +93,7 @@ The UI is written in C# instead of XAML, so the project compiles with nothing bu
 compiler that ships with Visual Studio or VS Build Tools, against the .NET 8 Desktop Runtime:
 
 ```powershell
-cd D:\Claude_Projects\WinSnowRoll
-.\build.cmd                      # .\build.cmd -Configuration Debug also works
+.\build.cmd                       # from the repository root; .\build.cmd -Configuration Debug also works
 .\bin\WinSnowRoll.exe
 ```
 
@@ -104,6 +112,25 @@ commands work as well:
 dotnet build
 dotnet run
 ```
+
+## Settings
+
+Both editions have a settings window with the same settings. This is the native edition's:
+
+![The settings window of the native edition](docs/settings.png)
+
+- **Falling snow**: *flake intensity (amount)*, *fall speed* and *flake size*.
+- **Wind**: whether there is a *random wind* at all, and its *strength*.
+- **Settled snow and snowballs**: the *maximum snow depth* on an edge, the *build-up speed* (how
+  quickly landing flakes accumulate into a layer), the *snowball growth rate* as a ball is rolled,
+  and the *maximum snowball size*.
+- **Fill now** lays snow on every visible edge at once, **Clear all** removes every flake, layer
+  and snowball, and **Randomize settings** picks a new combination.
+
+The window opens from the notification-area icon in either edition; in the native edition,
+starting `WinSnowRoll.exe` again while it is running, or with `--settings`, opens it as well.
+The native edition keeps its settings in `settings.txt` and the WPF edition in `settings.json`,
+both in `%LOCALAPPDATA%\WinSnowRoll\`.
 
 ## Controls
 
@@ -200,4 +227,8 @@ functions). Desktop window detection is best-effort because Win32 window styles 
 behavior vary between applications.
 
 `backup/WinSnowRoll-original.zip` holds the original SDK-style project (XAML included) from
-before the code-only conversion.
+before the code-only conversion. `docs/` holds the screenshots in this file.
+
+## Licence
+
+Released under the Apache License, Version 2.0; the full text is in [LICENSE](LICENSE).
