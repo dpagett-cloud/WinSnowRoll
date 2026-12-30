@@ -1,0 +1,21 @@
+[package]
+name = "winsnowroll"
+version = "1.0.0"
+edition = "2021"
+description = "Desktop snow overlay for Windows - native Rust port"
+publish = false
+
+[[bin]]
+name = "WinSnowRoll"
+path = "src/main.rs"
+
+# Deliberately no dependencies: everything goes through raw Win32 declarations in ffi.rs,
+# so the build needs nothing but the toolchain and works offline.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

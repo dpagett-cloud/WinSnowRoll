@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+rust/target/
+rust/bin/
